@@ -1,0 +1,1 @@
+{"format":1,"canvas":{"width":16,"height":9},"focus":{"x":0.55,"y":0.45},"background":"#102030","layers":[{"id":"bg","file":"layers/bg.png","rect":{"x":0,"y":0,"w":16,"h":9},"depth":0.0,"opacity":1.0,"blend":"normal","behaviors":[{"type":"sway","params":{"amplitude":0.03}}]}]}

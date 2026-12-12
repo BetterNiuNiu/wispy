@@ -1,0 +1,36 @@
+[package]
+name = "wispy-settings"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Settings and wallpaper library window for Wispy"
+publish = false
+
+# Standalone workspace: this app is built on its own and never joins the engine workspace.
+[workspace]
+
+[[bin]]
+name = "wispy-settings"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# This app always serves its bundled UI, including builds made directly with Cargo.
+# Tauri's development context embeds the absolute configuration directory.
+tauri = { version = "2", features = ["custom-protocol"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

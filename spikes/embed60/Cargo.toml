@@ -1,0 +1,40 @@
+[package]
+name = "embed60"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Intentionally standalone, even if the repository later becomes a workspace.
+[workspace]
+
+[dependencies]
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.11"
+log = "0.4"
+pollster = "0.4"
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wgpu = { version = "=27.0.1", default-features = false, features = ["std", "wgsl", "dx12", "metal"] }
+wgpu-types = "=27.0.1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_Security",
+    "Win32_System_Console", "Win32_System_LibraryLoader", "Win32_System_Performance",
+    "Win32_System_ProcessStatus", "Win32_System_RemoteDesktop", "Win32_System_Threading",
+    "Win32_UI_Accessibility", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", features = ["NSApplication", "NSWindow", "NSScreen", "NSView", "NSRunningApplication"] }
+objc2-foundation = { version = "0.3", features = ["NSThread", "NSGeometry", "NSArray", "NSString"] }
+objc2-core-graphics = { version = "0.3", features = ["CGWindowLevel"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

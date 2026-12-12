@@ -1,0 +1,40 @@
+[workspace]
+members = ["crates/*", "apps/wispy", "apps/wispyd"]
+exclude = ["apps/settings", "spikes/*"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "allow"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = { version = "0.4", features = ["std"] }
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "webp", "gif"] }
+tempfile = "3"
+toml = "0.8"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.4"
+raw-window-handle = "0.6"
+wgpu = { version = "=27.0.1", default-features = false, features = ["std", "wgsl", "dx12"] }
+wgpu-types = "=27.0.1"
+windows = { version = "0.62", features = [
+    "Win32_Foundation", "Win32_Devices_Display", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_Security",
+    "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_IO",
+    "Win32_System_Pipes", "Win32_System_Registry", "Win32_System_Power",
+    "Win32_System_SystemServices", "Win32_System_Console", "Win32_System_LibraryLoader", "Win32_System_Performance",
+    "Win32_System_WindowsProgramming", "Win32_System_RemoteDesktop", "Win32_System_Threading", "Win32_System_Memory", "Win32_System_ProcessStatus",
+    "Win32_UI_Accessibility", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Wispy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <nav class="nav" aria-label="导航">
+      <div class="brand">
+        <span class="orb" aria-hidden="true"></span>
+        <span class="brand-name">Wispy</span>
+      </div>
+      <button class="nav-item" data-page="library">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.6"/><rect x="11" y="3" width="6" height="6" rx="1.6"/><rect x="3" y="11" width="6" height="6" rx="1.6"/><rect x="11" y="11" width="6" height="6" rx="1.6"/></svg>
+        <span>壁纸库</span>
+      </button>
+      <button class="nav-item" data-page="displays">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8"/><path d="M7 16.5h6M10 13.5v3"/></svg>
+        <span>显示器</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6h7M14.5 6h2M3.5 14h2M9.5 14h7"/><circle cx="12.5" cy="6" r="2"/><circle cx="7.5" cy="14" r="2"/></svg>
+        <span>设置</span>
+      </button>
+      <div class="nav-spacer"></div>
+      <button class="nav-item" data-page="about">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9v4.5"/><circle cx="10" cy="6.6" r=".6" class="fill"/></svg>
+        <span>关于</span>
+      </button>
+    </nav>
+
+    <main class="content" id="content">
+      <div id="banner" class="banner" hidden></div>
+      <div id="page" class="page"></div>
+      <div class="drop-overlay" id="drop" hidden>
+        <div class="drop-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
+          <div class="drop-title">松开以导入</div>
+          <div class="drop-hint">支持壁纸文件夹和 .wisp 文件</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="menu" class="menu" role="menu" hidden></div>
+  <div id="dialog-layer" class="dialog-layer" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

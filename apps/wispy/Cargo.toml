@@ -1,0 +1,23 @@
+[package]
+name = "wispy"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+image.workspace = true
+wispy-scene = { path = "../../crates/wispy-scene" }
+wispy-render = { path = "../../crates/wispy-render" }
+wispy-platform = { path = "../../crates/wispy-platform" }
+wispy-ipc = { path = "../../crates/wispy-ipc" }
+wispy-pipeline = { path = "../../crates/wispy-pipeline" }
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true

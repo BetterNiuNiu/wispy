@@ -1,0 +1,23 @@
+[package]
+name = "wispy-render"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-or-later"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+log.workspace = true
+image.workspace = true
+bytemuck.workspace = true
+pollster.workspace = true
+raw-window-handle.workspace = true
+wgpu.workspace = true
+wgpu-types.workspace = true
+wispy-scene = { path = "../wispy-scene" }
+wispy-anim = { path = "../wispy-anim" }
+
+[dev-dependencies]
+tempfile.workspace = true
